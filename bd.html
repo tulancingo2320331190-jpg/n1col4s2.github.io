@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Base de Datos de Cuentas</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#2c3e50;
+    margin:0;
+    padding:20px;
+    text-align:center;
+}
+
+.contenedor{
+    background:white;
+    width:80%;
+    margin:auto;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0px 0px 15px black;
+}
+
+h1{
+    color:#2c3e50;
+}
+
+input{
+    width:80%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    border:1px solid gray;
+    font-size:16px;
+}
+
+button{
+    padding:12px 20px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#3498db;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#217dbb;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid gray;
+    padding:12px;
+}
+
+th{
+    background:#3498db;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f1f1f1;
+}
+
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+
+<h1>🗄️ Base de Datos de Cuentas</h1>
+
+<input type="text"
+id="usuario"
+placeholder="Usuario">
+
+<input type="password"
+id="password"
+placeholder="Contraseña">
+
+<br>
+
+<button onclick="agregarCuenta()">
+➕ Agregar Cuenta
+</button>
+
+<button onclick="borrarTodo()">
+🗑️ Borrar Todo
+</button>
+
+<button onclick="volverPagina()">
+⬅ Volver
+</button>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Usuario</th>
+<th>Contraseña</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaCuentas">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+mostrarCuentas();
+
+function agregarCuenta(){
+
+    let usuario =
+    document.getElementById("usuario").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    if(usuario == "" || password == ""){
+
+        alert("Completa todos los campos");
+
+        return;
+    }
+
+    let cuentas =
+    JSON.parse(localStorage.getItem("cuentas")) || [];
+
+    let nuevaCuenta = {
+
+        id: cuentas.length + 1,
+        usuario: usuario,
+        password: password
+
+    };
+
+    cuentas.push(nuevaCuenta);
+
+    localStorage.setItem(
+        "cuentas",
+        JSON.stringify(cuentas)
+    );
+
+    alert("Cuenta agregada");
+
+    mostrarCuentas();
+
+    document.getElementById("usuario").value = "";
+    document.getElementById("password").value = "";
+
+}
+
+function mostrarCuentas(){
+
+    let tabla =
+    document.getElementById("tablaCuentas");
+
+    let cuentas =
+    JSON.parse(localStorage.getItem("cuentas")) || [];
+
+    tabla.innerHTML = "";
+
+    for(let i = 0; i < cuentas.length; i++){
+
+        tabla.innerHTML +=
+
+        "<tr>" +
+
+        "<td>" + cuentas[i].id + "</td>" +
+
+        "<td>" + cuentas[i].usuario + "</td>" +
+
+        "<td>" + cuentas[i].password + "</td>" +
+
+        "</tr>";
+    }
+
+}
+
+function borrarTodo(){
+
+    localStorage.removeItem("cuentas");
+
+    mostrarCuentas();
+
+    alert("Base de datos eliminada");
+
+}
+
+function volverPagina(){
+
+    history.back();
+
+}
+
+</script>
+
+</body>
+</html>

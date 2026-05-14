@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Científica ILATE</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+.contenedor{
+    background: white;
+    width: 600px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+}
+
+select,input,button{
+    width: 90%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid gray;
+    font-size: 16px;
+}
+
+button{
+    background: #5a67d8;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #434190;
+}
+
+.resultado{
+    margin-top: 20px;
+    background: #f1f1f1;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.botones{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-top:20px;
+}
+
+.botones button{
+    width:100%;
+}
+
+a{
+    text-decoration:none;
+    font-size:20px;
+    color:#5a67d8;
+    font-weight:bold;
+}
+
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+
+<h1>🧮 Calculadora Científica ILATE</h1>
+
+<select id="campo" onchange="mostrarEjemplo()">
+
+    <option value="">Selecciona un campo</option>
+
+    <option value="integral">I - Integral</option>
+
+    <option value="logaritmica">L - Logarítmica</option>
+
+    <option value="algebraica">A - Algebraica</option>
+
+    <option value="trigonometrica">T - Trigonométrica</option>
+
+    <option value="exponencial">E - Exponencial</option>
+
+</select>
+
+<div class="resultado" id="ejemplo">
+
+Aquí aparecerá el ejemplo
+
+</div>
+
+<input type="text"
+id="pantalla"
+placeholder="Escribe operación matemática">
+
+<!-- BOTONES -->
+<div class="botones">
+
+<button onclick="agregar('∫')">∫ Integral</button>
+
+<button onclick="agregar('/')">÷</button>
+<button onclick="agregar('*')">×</button>
+<button onclick="agregar('-')">−</button>
+
+<button onclick="agregar('+')">+</button>
+<button onclick="agregar('Math.sin(')">sin</button>
+<button onclick="agregar('Math.cos(')">cos</button>
+
+<button onclick="agregar('Math.tan(')">tan</button>
+<button onclick="agregar('Math.sqrt(')">√</button>
+<button onclick="agregar('Math.log10(')">log</button>
+
+<button onclick="agregar('Math.pow(')">xʸ</button>
+<button onclick="agregar('Math.PI')">π</button>
+<button onclick="agregar('Math.E')">e</button>
+
+<button onclick="agregar('.')">.</button>
+<button onclick="agregar('(')">(</button>
+<button onclick="agregar(')')">)</button>
+
+<button onclick="calcular()">=</button>
+<button onclick="limpiar()">C</button>
+<button onclick="borrar()">⌫</button>
+
+</div>
+
+<br>
+
+<a href="menu.html">⬅ Volver</a>
+
+<div class="resultado" id="respuesta">
+
+Resultado aquí
+
+</div>
+
+</div>
+
+<script>
+
+function mostrarEjemplo(){
+
+    let campo =
+    document.getElementById("campo").value;
+
+    let ejemplo =
+    document.getElementById("ejemplo");
+
+    if(campo == "integral"){
+
+        ejemplo.innerHTML =
+        "📘 Ejemplo Integral:<br><br>" +
+        "∫ x² dx = (x³ / 3) + C";
+
+    }
+
+    else if(campo == "logaritmica"){
+
+        ejemplo.innerHTML =
+        "📗 Ejemplo Logarítmica:<br><br>" +
+        "log(100) = 2";
+
+    }
+
+    else if(campo == "algebraica"){
+
+        ejemplo.innerHTML =
+        "📙 Ejemplo Algebraica:<br><br>" +
+        "2x + 5 = 15<br>x = 5";
+
+    }
+
+    else if(campo == "trigonometrica"){
+
+        ejemplo.innerHTML =
+        "📕 Ejemplo Trigonométrica:<br><br>" +
+        "sin(90°) = 1";
+
+    }
+
+    else if(campo == "exponencial"){
+
+        ejemplo.innerHTML =
+        "📒 Ejemplo Exponencial:<br><br>" +
+        "2³ = 8";
+
+    }
+
+}
+
+function agregar(valor){
+
+    document.getElementById("pantalla").value += valor;
+
+}
+
+function limpiar(){
+
+    document.getElementById("pantalla").value = "";
+
+    document.getElementById("respuesta").innerHTML =
+    "Resultado aquí";
+
+}
+
+function borrar(){
+
+    let pantalla =
+    document.getElementById("pantalla");
+
+    pantalla.value =
+    pantalla.value.slice(0,-1);
+
+}
+
+function calcular(){
+
+    let operacion =
+    document.getElementById("pantalla").value;
+
+    let respuesta =
+    document.getElementById("respuesta");
+
+    try{
+
+        let resultado = eval(operacion);
+
+        respuesta.innerHTML =
+        "✅ Resultado:<br><br>" + resultado;
+
+    }
+
+    catch{
+
+        respuesta.innerHTML =
+        "❌ Operación inválida";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

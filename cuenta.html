@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Sistema de Cuenta</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(
+    135deg,
+    #4facfe,
+    #00f2fe
+    );
+}
+
+/* CONTENEDOR */
+.principal{
+    display:flex;
+    height:100vh;
+}
+
+/* COLUMNAS */
+.columna{
+    flex:1;
+    padding:20px;
+    overflow:auto;
+}
+
+.izquierda{
+    background:white;
+}
+
+.centro{
+    background:#f1f1f1;
+}
+
+.derecha{
+    background:white;
+}
+
+/* INPUTS */
+input{
+    width:95%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:12px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+/* BOTONES */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border:none;
+    border-radius:12px;
+    background:#25D366;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#1faa52;
+}
+
+/* FOTO PERFIL */
+.fotoPerfil{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #25D366;
+}
+
+/* GALERIA */
+.galeria{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+}
+
+/* TARJETA IMAGEN */
+.item{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0px 0px 10px
+    rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.item:hover{
+    transform:scale(1.05);
+}
+
+.item img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    cursor:pointer;
+}
+
+/* FOTO SELECCIONADA */
+.seleccionada{
+    border:5px solid lime;
+}
+
+/* PERFIL */
+.perfilBox{
+    background:#ffffff;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+}
+
+.fotoEditar{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.fotoEditar img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #25D366;
+}
+
+.textoPerfil{
+    text-align:center;
+    color:#555;
+    margin-top:10px;
+    font-size:18px;
+}
+
+.linea{
+    margin:20px 0;
+    border-top:1px solid #ddd;
+}
+
+.tituloInput{
+    font-weight:bold;
+    color:#25D366;
+    margin-top:15px;
+    display:block;
+}
+
+.btnRojo{
+    background:#ff3b30;
+}
+
+.btnRojo:hover{
+    background:#d92c23;
+}
+
+/* CUENTAS */
+.listaCuentas{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.cuentaCard{
+    background:white;
+    border-radius:20px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.cuentaCard:hover{
+    transform:scale(1.03);
+    background:#dfffe8;
+}
+
+.cuentaCard img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #25D366;
+}
+
+h2{
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="principal">
+
+<!-- IZQUIERDA -->
+<div class="columna izquierda">
+
+<div class="perfilBox">
+
+<div class="fotoEditar">
+
+<img id="fotoPreview"
+src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+
+<p class="textoPerfil">
+Tu perfil
+</p>
+
+</div>
+
+<div class="linea"></div>
+
+<label class="tituloInput">
+👤 Usuario
+</label>
+
+<input type="text"
+id="usuario"
+placeholder="Escribe tu usuario">
+
+<label class="tituloInput">
+🔒 Contraseña
+</label>
+
+<input type="password"
+id="password"
+placeholder="Escribe tu contraseña">
+
+<button onclick="guardarCuenta()">
+✅ Crear Cuenta
+</button>
+
+<div class="linea"></div>
+
+<label class="tituloInput">
+✏️ Nuevo Usuario
+</label>
+
+<input type="text"
+id="nuevoUsuario"
+placeholder="Nuevo usuario">
+
+<label class="tituloInput">
+🔑 Nueva Contraseña
+</label>
+
+<input type="password"
+id="nuevoPassword"
+placeholder="Nueva contraseña">
+
+<button onclick="modificarCuenta()">
+💾 Guardar Cambios
+</button>
+
+<button class="btnRojo"
+onclick="eliminarCuenta()">
+🗑 Eliminar Cuenta
+</button>
+
+<button onclick="volverPagina()">
+⬅ Volver
+</button>
+
+</div>
+
+</div>
+
+<!-- CENTRO -->
+<div class="columna centro">
+
+<h2>
+👥 Todas las Cuentas
+</h2>
+
+<div class="listaCuentas"
+id="listaCuentas">
+
+</div>
+
+</div>
+
+<!-- DERECHA -->
+<div class="columna derecha">
+
+<h2>Galería</h2>
+
+<input type="file"
+id="inputImagen"
+accept="image/*"
+multiple>
+
+<div class="galeria"
+id="galeria">
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// FOTO SELECCIONADA
+let fotoSeleccionada = "";
+
+// CUENTA SELECCIONADA
+let indiceSeleccionado = -1;
+
+// ELEMENTOS
+const input =
+document.getElementById(
+"inputImagen");
+
+const galeria =
+document.getElementById(
+"galeria");
+
+// CARGAR
+window.onload = function(){
+
+    let imagenes =
+    JSON.parse(
+    localStorage.getItem(
+    "imagenes")) || [];
+
+    imagenes.forEach(src => {
+
+        crearImagen(src);
+
+    });
+
+    cargarCuentas();
+
+}
+
+// SUBIR IMAGENES
+input.addEventListener(
+"change",
+function(){
+
+    let imagenes =
+    JSON.parse(
+    localStorage.getItem(
+    "imagenes")) || [];
+
+    for(let archivo of input.files){
+
+        const lector =
+        new FileReader();
+
+        lector.onload =
+        function(e){
+
+            const src =
+            e.target.result;
+
+            crearImagen(src);
+
+            imagenes.push(src);
+
+            localStorage.setItem(
+            "imagenes",
+            JSON.stringify(imagenes)
+            );
+
+        }
+
+        lector.readAsDataURL(
+        archivo
+        );
+
+    }
+
+});
+
+// CREAR IMAGEN
+function crearImagen(src){
+
+    const item =
+    document.createElement("div");
+
+    item.className =
+    "item";
+
+    const img =
+    document.createElement("img");
+
+    img.src = src;
+
+    item.appendChild(img);
+
+    galeria.appendChild(item);
+
+    img.addEventListener(
+    "click",
+    function(){
+
+        fotoSeleccionada =
+        src;
+
+        document.getElementById(
+        "fotoPreview").src = src;
+
+        let todas =
+        document.querySelectorAll(
+        ".item img"
+        );
+
+        todas.forEach(imagen => {
+
+            imagen.classList.remove(
+            "seleccionada"
+            );
+
+        });
+
+        img.classList.add(
+        "seleccionada"
+        );
+
+    });
+
+}
+
+// GUARDAR CUENTA
+function guardarCuenta(){
+
+    let usuario =
+    document.getElementById(
+    "usuario").value;
+
+    let password =
+    document.getElementById(
+    "password").value;
+
+    if(usuario == "" ||
+    password == ""){
+
+        alert(
+        "Completa todos los campos"
+        );
+
+        return;
+    }
+
+    let cuenta = {
+
+        usuario:usuario,
+        password:password,
+        foto:fotoSeleccionada
+
+    };
+
+    let cuentas =
+    JSON.parse(
+    localStorage.getItem(
+    "cuentas")) || [];
+
+    cuentas.push(cuenta);
+
+    localStorage.setItem(
+        "cuentas",
+        JSON.stringify(cuentas)
+    );
+
+    alert(
+    "Cuenta guardada"
+    );
+
+    cargarCuentas();
+
+}
+
+// MOSTRAR CUENTAS
+function cargarCuentas(){
+
+    let cuentas =
+    JSON.parse(
+    localStorage.getItem(
+    "cuentas")) || [];
+
+    let lista =
+    document.getElementById(
+    "listaCuentas");
+
+    lista.innerHTML = "";
+
+    if(cuentas.length == 0){
+
+        lista.innerHTML =
+        "<h3>No hay cuentas</h3>";
+
+        return;
+    }
+
+    cuentas.forEach((cuenta,indice)=>{
+
+        lista.innerHTML +=
+
+        "<div class='cuentaCard' onclick='seleccionarCuenta(" + indice + ")'>" +
+
+        "<img src='" +
+        (cuenta.foto || "https://cdn-icons-png.flaticon.com/512/149/149071.png") +
+        "'>" +
+
+        "<h3>" +
+        cuenta.usuario +
+        "</h3>" +
+
+        "</div>";
+
+    });
+
+}
+
+// SELECCIONAR CUENTA
+function seleccionarCuenta(indice){
+
+    let cuentas =
+    JSON.parse(
+    localStorage.getItem(
+    "cuentas")) || [];
+
+    let cuenta =
+    cuentas[indice];
+
+    indiceSeleccionado =
+    indice;
+
+    document.getElementById(
+    "nuevoUsuario").value =
+    cuenta.usuario;
+
+    document.getElementById(
+    "nuevoPassword").value =
+    cuenta.password;
+
+    document.getElementById(
+    "fotoPreview").src =
+    cuenta.foto;
+
+    fotoSeleccionada =
+    cuenta.foto;
+
+}
+
+// MODIFICAR
+function modificarCuenta(){
+
+    if(indiceSeleccionado == -1){
+
+        alert(
+        "Selecciona una cuenta"
+        );
+
+        return;
+    }
+
+    let cuentas =
+    JSON.parse(
+    localStorage.getItem(
+    "cuentas")) || [];
+
+    cuentas[indiceSeleccionado] = {
+
+        usuario:
+        document.getElementById(
+        "nuevoUsuario").value,
+
+        password:
+        document.getElementById(
+        "nuevoPassword").value,
+
+        foto:
+        fotoSeleccionada
+
+    };
+
+    localStorage.setItem(
+    "cuentas",
+    JSON.stringify(cuentas)
+    );
+
+    alert(
+    "Cuenta modificada"
+    );
+
+    cargarCuentas();
+
+}
+
+// ELIMINAR
+function eliminarCuenta(){
+
+    if(indiceSeleccionado == -1){
+
+        alert(
+        "Selecciona una cuenta"
+        );
+
+        return;
+    }
+
+    let cuentas =
+    JSON.parse(
+    localStorage.getItem(
+    "cuentas")) || [];
+
+    cuentas.splice(
+    indiceSeleccionado,
+    1
+    );
+
+    localStorage.setItem(
+    "cuentas",
+    JSON.stringify(cuentas)
+    );
+
+    indiceSeleccionado = -1;
+
+    cargarCuentas();
+
+    alert(
+    "Cuenta eliminada"
+    );
+
+}
+
+// VOLVER
+function volverPagina(){
+
+    history.back();
+
+}
+
+</script>
+
+</body>
+</html>

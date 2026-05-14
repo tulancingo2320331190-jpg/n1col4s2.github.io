@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Base de Datos</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#2c3e50;
+    margin:0;
+    padding:20px;
+    text-align:center;
+}
+
+.contenedor{
+    background:white;
+    width:90%;
+    margin:auto;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0px 0px 15px black;
+}
+
+h1{
+    color:#2c3e50;
+}
+
+/* TABLA */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid gray;
+    padding:12px;
+    font-size:18px;
+    text-align:center;
+}
+
+th{
+    background:#3498db;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f1f1f1;
+}
+
+/* FOTO */
+.fotoPerfil{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #3498db;
+}
+
+/* BOTONES */
+button{
+    padding:12px 20px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background:#3498db;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#217dbb;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="contenedor">
+
+<h1>
+🗄️ Base de Datos de Usuarios
+</h1>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>#</th>
+<th>Foto</th>
+<th>Usuario</th>
+<th>Contraseña</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaUsuarios">
+
+</tbody>
+
+</table>
+
+<button onclick="borrarBaseDatos()">
+🗑️ Borrar Base de Datos
+</button>
+
+<br>
+
+<button onclick="volverPagina()">
+⬅ Volver
+</button>
+
+</div>
+
+<script>
+
+// MOSTRAR BASE DE DATOS
+mostrarBaseDatos();
+
+function mostrarBaseDatos(){
+
+    let tabla =
+    document.getElementById(
+    "tablaUsuarios");
+
+    let cuentas =
+    JSON.parse(
+    localStorage.getItem(
+    "cuentas")) || [];
+
+    tabla.innerHTML = "";
+
+    if(cuentas.length == 0){
+
+        tabla.innerHTML =
+
+        "<tr>" +
+
+        "<td colspan='4'>" +
+
+        "❌ No hay usuarios guardados" +
+
+        "</td>" +
+
+        "</tr>";
+
+        return;
+    }
+
+    for(let i = 0;
+    i < cuentas.length;
+    i++){
+
+        let foto = "";
+
+        if(cuentas[i].foto != ""){
+
+            foto =
+
+            "<img src='" +
+
+            cuentas[i].foto +
+
+            "' class='fotoPerfil'>";
+
+        }else{
+
+            foto = "❌ Sin Foto";
+
+        }
+
+        tabla.innerHTML +=
+
+        "<tr>" +
+
+        "<td>" +
+        (i + 1) +
+        "</td>" +
+
+        "<td>" +
+        foto +
+        "</td>" +
+
+        "<td>" +
+        cuentas[i].usuario +
+        "</td>" +
+
+        "<td>" +
+        cuentas[i].password +
+        "</td>" +
+
+        "</tr>";
+
+    }
+
+}
+
+// BORRAR BASE
+function borrarBaseDatos(){
+
+    localStorage.removeItem(
+    "cuentas");
+
+    mostrarBaseDatos();
+
+    alert(
+    "Base de datos eliminada"
+    );
+
+}
+
+// VOLVER
+function volverPagina(){
+
+    history.back();
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Notas por Cuenta</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:linear-gradient(
+    135deg,
+    #667eea,
+    #764ba2
+    );
+
+    margin:0;
+    padding:20px;
+}
+
+/* CONTENEDOR */
+.contenedor{
+    background:white;
+    width:90%;
+    max-width:700px;
+    margin:auto;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0px 0px 15px rgba(0,0,0,0.3);
+}
+
+/* TITULO */
+h1{
+    text-align:center;
+    color:#333;
+}
+
+/* CUENTA ACTIVA */
+.usuarioActivo{
+    text-align:center;
+    background:#f1f1f1;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* TEXTAREA */
+textarea{
+    width:100%;
+    height:120px;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid gray;
+    resize:none;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+/* BOTONES */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:12px;
+    background:#5a67d8;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#434190;
+}
+
+/* LISTA */
+.notas{
+    margin-top:25px;
+}
+
+/* NOTA */
+.nota{
+    background:#f1f1f1;
+    padding:15px;
+    margin-top:15px;
+    border-radius:15px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+.nota p{
+    font-size:18px;
+    word-wrap:break-word;
+}
+
+/* BOTONES NOTA */
+.botonesNota{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.botonesNota button{
+    flex:1;
+}
+
+/* BOTON ELIMINAR */
+.btnEliminar{
+    background:#ff3b30;
+}
+
+.btnEliminar:hover{
+    background:#d92c23;
+}
+
+/* LINK */
+a{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    text-decoration:none;
+    font-size:20px;
+    color:#333;
+    font-weight:bold;
+}
+
+a:hover{
+    color:#5a67d8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>
+📖 Notas Personales
+</h1>
+
+<!-- CUENTA ACTIVA -->
+<div class="usuarioActivo"
+id="usuarioActivo">
+
+</div>
+
+<!-- AREA -->
+<textarea
+id="textoNota"
+placeholder="Escribe tu nota aquí...">
+</textarea>
+
+<!-- BOTON -->
+<button onclick="guardarNota()">
+💾 Guardar Nota
+</button>
+
+<!-- VOLVER -->
+<a href="menu.html">
+⬅ Volver
+</a>
+
+<!-- LISTA -->
+<div class="notas"
+id="listaNotas">
+
+</div>
+
+</div>
+
+<script>
+
+// USUARIO ACTIVO
+let usuarioActivo =
+localStorage.getItem(
+"cuentaActiva"
+);
+
+// MOSTRAR USUARIO
+if(usuarioActivo){
+
+    document.getElementById(
+    "usuarioActivo").innerHTML =
+
+    "👤 Cuenta Actual: " +
+    usuarioActivo;
+
+}else{
+
+    document.getElementById(
+    "usuarioActivo").innerHTML =
+
+    "❌ No hay cuenta activa";
+
+}
+
+// CLAVE PERSONAL
+let claveNotas =
+"notas_" + usuarioActivo;
+
+// CARGAR NOTAS
+let notas =
+JSON.parse(
+localStorage.getItem(
+claveNotas
+)) || [];
+
+// MOSTRAR AL INICIO
+mostrarNotas();
+
+
+// GUARDAR NOTA
+function guardarNota(){
+
+    let texto =
+    document.getElementById(
+    "textoNota").value;
+
+    if(texto == ""){
+
+        alert(
+        "Escribe una nota"
+        );
+
+        return;
+    }
+
+    // AGREGAR
+    notas.push(texto);
+
+    // GUARDAR
+    localStorage.setItem(
+    claveNotas,
+    JSON.stringify(notas)
+    );
+
+    // LIMPIAR
+    document.getElementById(
+    "textoNota").value = "";
+
+    // ACTUALIZAR
+    mostrarNotas();
+
+}
+
+
+// MOSTRAR NOTAS
+function mostrarNotas(){
+
+    let lista =
+    document.getElementById(
+    "listaNotas");
+
+    lista.innerHTML = "";
+
+    // SI NO HAY
+    if(notas.length == 0){
+
+        lista.innerHTML =
+
+        "<h3 style='text-align:center'>" +
+
+        "No hay notas guardadas" +
+
+        "</h3>";
+
+        return;
+    }
+
+    // RECORRER
+    for(let i = 0;
+    i < notas.length;
+    i++){
+
+        lista.innerHTML +=
+
+        "<div class='nota'>" +
+
+        "<p>" +
+        notas[i] +
+        "</p>" +
+
+        "<div class='botonesNota'>" +
+
+        "<button onclick='editarNota(" +
+        i +
+        ")'>" +
+
+        "✏ Editar" +
+
+        "</button>" +
+
+        "<button class='btnEliminar' onclick='borrarNota(" +
+        i +
+        ")'>" +
+
+        "🗑 Borrar" +
+
+        "</button>" +
+
+        "</div>" +
+
+        "</div>";
+
+    }
+
+}
+
+
+// BORRAR
+function borrarNota(indice){
+
+    notas.splice(
+    indice,
+    1
+    );
+
+    localStorage.setItem(
+    claveNotas,
+    JSON.stringify(notas)
+    );
+
+    mostrarNotas();
+
+}
+
+
+// EDITAR
+function editarNota(indice){
+
+    let nuevaNota =
+    prompt(
+    "Modificar nota:",
+    notas[indice]
+    );
+
+    if(nuevaNota != null){
+
+        notas[indice] =
+        nuevaNota;
+
+        localStorage.setItem(
+        claveNotas,
+        JSON.stringify(notas)
+        );
+
+        mostrarNotas();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

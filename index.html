@@ -1,0 +1,703 @@
+<!-- ========================= -->
+<!-- 📁 CARPETA: index -->
+<!-- ========================= -->
+
+<!-- CREA ESTOS ARCHIVOS -->
+
+<!--
+index/
+│
+├── menu.html
+├── cuenta.html
+├── galeria2.html
+├── nota.html
+├── resolver.html
+├── ver.html
+└── creeper.jpg
+-->
+
+
+
+<!-- ========================= -->
+<!-- 📄 menu.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inicio</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#7E878C;
+}
+
+.menu{
+    background:#29B7E3;
+    padding:20px;
+    text-align:center;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.menu a:hover{
+    color:black;
+}
+
+.contenido{
+    width:80%;
+    margin:auto;
+    background:white;
+    margin-top:30px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0px 0px 15px black;
+}
+
+img{
+    width:300px;
+    border-radius:20px;
+}
+
+button{
+    margin-top:20px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#29B7E3;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d8dad;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="menu">
+
+<a href="galeria2.html">🖼️ Galería</a>
+
+<a href="cuenta.html">👤 Cuenta</a>
+
+<a href="nota.html">📝 Nota</a>
+
+<a href="resolver.html">🧮 Resolver</a>
+
+<a href="ver.html">🗄️ Ver Usuarios</a>
+
+</div>
+
+<div class="contenido">
+
+<h1>Bienvenido</h1>
+
+<p>Tu sistema completo en HTML</p>
+
+<img src="creeper.jpg">
+
+<br>
+
+<button onclick="alert('Bienvenido al sistema')">
+
+Entrar
+
+</button>
+
+</div>
+
+</body>
+</html>
+
+
+
+<!-- ========================= -->
+<!-- 📄 cuenta.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Cuenta</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f1f1f1;
+    padding:20px;
+}
+
+.contenedor{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    width:400px;
+    margin:auto;
+}
+
+input,button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+}
+
+button{
+    background:#25D366;
+    color:white;
+    border:none;
+}
+
+img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+    margin:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>Crear Cuenta</h1>
+
+<img id="preview"
+src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+
+<input type="text"
+id="usuario"
+placeholder="Usuario">
+
+<input type="password"
+id="password"
+placeholder="Contraseña">
+
+<input type="file"
+id="foto">
+
+<button onclick="guardarCuenta()">
+
+Guardar Cuenta
+
+</button>
+
+<br><br>
+
+<a href="menu.html">⬅ Volver</a>
+
+</div>
+
+<script>
+
+let fotoBase64 = "";
+
+document.getElementById("foto")
+.addEventListener("change",function(){
+
+    let lector = new FileReader();
+
+    lector.onload = function(e){
+
+        fotoBase64 = e.target.result;
+
+        document.getElementById("preview").src =
+        fotoBase64;
+
+    }
+
+    lector.readAsDataURL(this.files[0]);
+
+});
+
+function guardarCuenta(){
+
+    let usuario =
+    document.getElementById("usuario").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    if(usuario == "" || password == ""){
+
+        alert("Completa todo");
+
+        return;
+
+    }
+
+    let cuentas =
+    JSON.parse(localStorage.getItem("cuentas")) || [];
+
+    cuentas.push({
+
+        usuario:usuario,
+        password:password,
+        foto:fotoBase64
+
+    });
+
+    localStorage.setItem(
+    "cuentas",
+    JSON.stringify(cuentas)
+    );
+
+    alert("Cuenta guardada");
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+<!-- ========================= -->
+<!-- 📄 galeria2.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Galería</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    text-align:center;
+    background:#eee;
+}
+
+.galeria{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+    padding:20px;
+}
+
+.galeria img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Galería</h1>
+
+<input type="file"
+id="inputImagen"
+multiple>
+
+<div class="galeria"
+id="galeria"></div>
+
+<a href="menu.html">⬅ Volver</a>
+
+<script>
+
+const input =
+document.getElementById("inputImagen");
+
+const galeria =
+document.getElementById("galeria");
+
+window.onload = function(){
+
+    let imagenes =
+    JSON.parse(localStorage.getItem("imagenes")) || [];
+
+    imagenes.forEach(src=>{
+
+        crearImagen(src);
+
+    });
+
+}
+
+input.addEventListener("change",function(){
+
+    let imagenes =
+    JSON.parse(localStorage.getItem("imagenes")) || [];
+
+    for(let archivo of input.files){
+
+        let lector = new FileReader();
+
+        lector.onload = function(e){
+
+            let src = e.target.result;
+
+            crearImagen(src);
+
+            imagenes.push(src);
+
+            localStorage.setItem(
+            "imagenes",
+            JSON.stringify(imagenes)
+            );
+
+        }
+
+        lector.readAsDataURL(archivo);
+
+    }
+
+});
+
+function crearImagen(src){
+
+    let img =
+    document.createElement("img");
+
+    img.src = src;
+
+    galeria.appendChild(img);
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+<!-- ========================= -->
+<!-- 📄 nota.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Notas</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#ddd;
+    padding:20px;
+}
+
+textarea{
+    width:100%;
+    height:150px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+}
+
+.nota{
+    background:white;
+    padding:10px;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Notas</h1>
+
+<textarea id="texto"></textarea>
+
+<button onclick="guardarNota()">
+
+Guardar Nota
+
+</button>
+
+<a href="menu.html">⬅ Volver</a>
+
+<div id="lista"></div>
+
+<script>
+
+let notas =
+JSON.parse(localStorage.getItem("notas")) || [];
+
+mostrar();
+
+function guardarNota(){
+
+    let texto =
+    document.getElementById("texto").value;
+
+    notas.push(texto);
+
+    localStorage.setItem(
+    "notas",
+    JSON.stringify(notas)
+    );
+
+    mostrar();
+
+}
+
+function mostrar(){
+
+    let lista =
+    document.getElementById("lista");
+
+    lista.innerHTML = "";
+
+    notas.forEach(nota=>{
+
+        lista.innerHTML +=
+
+        "<div class='nota'>" +
+
+        nota +
+
+        "</div>";
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+<!-- ========================= -->
+<!-- 📄 resolver.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Calculadora</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    text-align:center;
+    padding:20px;
+}
+
+input{
+    width:80%;
+    padding:15px;
+}
+
+button{
+    padding:12px 20px;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🧮 Calculadora</h1>
+
+<input type="text"
+id="pantalla">
+
+<br>
+
+<button onclick="calcular()">
+=
+</button>
+
+<button onclick="limpiar()">
+C
+</button>
+
+<br><br>
+
+<a href="menu.html">⬅ Volver</a>
+
+<h2 id="resultado"></h2>
+
+<script>
+
+function calcular(){
+
+    let operacion =
+    document.getElementById("pantalla").value;
+
+    try{
+
+        let resultado = eval(operacion);
+
+        document.getElementById("resultado").innerHTML =
+        resultado;
+
+    }catch{
+
+        document.getElementById("resultado").innerHTML =
+        "Error";
+
+    }
+
+}
+
+function limpiar(){
+
+    document.getElementById("pantalla").value = "";
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+<!-- ========================= -->
+<!-- 📄 ver.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Usuarios</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    padding:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid gray;
+    padding:10px;
+    text-align:center;
+}
+
+img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Usuarios Guardados</h1>
+
+<table>
+
+<tr>
+
+<th>Foto</th>
+<th>Usuario</th>
+<th>Contraseña</th>
+
+</tr>
+
+<tbody id="tabla"></tbody>
+
+</table>
+
+<br>
+
+<a href="menu.html">⬅ Volver</a>
+
+<script>
+
+let cuentas =
+JSON.parse(localStorage.getItem("cuentas")) || [];
+
+let tabla =
+document.getElementById("tabla");
+
+cuentas.forEach(cuenta=>{
+
+    tabla.innerHTML +=
+
+    "<tr>" +
+
+    "<td><img src='" +
+    cuenta.foto +
+    "'></td>" +
+
+    "<td>" +
+    cuenta.usuario +
+    "</td>" +
+
+    "<td>" +
+    cuenta.password +
+    "</td>" +
+
+    "</tr>";
+
+});
+
+</script>
+
+</body>
+</html>

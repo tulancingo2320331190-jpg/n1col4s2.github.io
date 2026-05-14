@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galería</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    text-align:center;
+}
+
+h1{
+    margin:20px;
+}
+
+input{
+    margin:20px;
+}
+
+.galeria{
+    width:90%;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+}
+
+.item{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+
+    transition:0.3s;
+}
+
+.item:hover{
+    transform:scale(1.05);
+}
+
+.item img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    cursor:pointer;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+
+    position:fixed;
+    z-index:1000;
+
+    left:0;
+    top:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.9);
+
+    justify-content:center;
+    align-items:center;
+}
+
+.modal img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+
+#cerrar{
+    position:absolute;
+    top:20px;
+    right:40px;
+
+    color:white;
+    font-size:50px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Galería con Guardado</h1>
+
+<input type="file" id="inputImagen" accept="image/*" multiple>
+
+<div class="galeria" id="galeria"></div>
+<a href="menu.html">⬅ Volver</a>
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <span id="cerrar">&times;</span>
+    <img id="imagenGrande">
+    
+</div>
+
+<script>
+
+const input = document.getElementById("inputImagen");
+const galeria = document.getElementById("galeria");
+
+const modal = document.getElementById("modal");
+const imagenGrande = document.getElementById("imagenGrande");
+const cerrar = document.getElementById("cerrar");
+
+// CARGAR IMAGENES GUARDADAS
+window.onload = function(){
+
+    let imagenes = JSON.parse(localStorage.getItem("imagenes")) || [];
+
+    imagenes.forEach(src => {
+        crearImagen(src);
+    });
+
+}
+
+// SUBIR NUEVAS IMAGENES
+input.addEventListener("change", function(){
+
+    let imagenes = JSON.parse(localStorage.getItem("imagenes")) || [];
+
+    for(let archivo of input.files){
+
+        const lector = new FileReader();
+
+        lector.onload = function(e){
+
+            const src = e.target.result;
+
+            // MOSTRAR IMAGEN
+            crearImagen(src);
+
+            // GUARDAR
+            imagenes.push(src);
+
+            localStorage.setItem("imagenes", JSON.stringify(imagenes));
+        }
+
+        lector.readAsDataURL(archivo);
+    }
+
+});
+
+// FUNCION CREAR IMAGEN
+function crearImagen(src){
+
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const img = document.createElement("img");
+    img.src = src;
+
+    item.appendChild(img);
+
+    galeria.appendChild(item);
+
+    // ABRIR IMAGEN
+    img.addEventListener("click", function(){
+
+        modal.style.display = "flex";
+
+        imagenGrande.src = src;
+
+    });
+
+}
+
+// CERRAR MODAL
+cerrar.addEventListener("click", function(){
+
+    modal.style.display = "none";
+
+});
+
+</script>
+
+</body>
+</html>

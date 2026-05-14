@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mi Página</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background-color:#7E878C;
+}
+
+/* MENU SUPERIOR */
+.menu{
+    background-color:#29B7E3;
+    padding:20px;
+    text-align:center;
+}
+
+.menu a{
+    color:black;
+    text-decoration:none;
+    margin-right:40px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.menu a:hover{
+    color:white;
+}
+
+/* CONTENIDO */
+.contenido{
+    background-color:white;
+    width:80%;
+    min-height:550px;
+    margin:30px auto;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0px 0px 15px black;
+    text-align:center;
+}
+
+/* IMAGEN CENTRAL */
+#imagenCentral{
+    width:250px;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0px 0px 10px gray;
+    border:5px solid #29B7E3;
+}
+
+h1{
+    color:#2c3e50;
+}
+
+p{
+    font-size:22px;
+}
+
+/* BOTON CUENTA */
+.cuentaBtn{
+    background:#29B7E3;
+    color:white;
+    border:none;
+    padding:15px 25px;
+    border-radius:15px;
+    font-size:20px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cuentaBtn:hover{
+    background:#1d8dad;
+}
+
+/* MENU COLGANTE */
+.menuCuenta{
+    display:none;
+    width:350px;
+    background:white;
+    margin:20px auto;
+    border-radius:20px;
+    box-shadow:0px 0px 15px gray;
+    overflow:hidden;
+    animation:aparecer 0.3s;
+}
+
+@keyframes aparecer{
+
+    from{
+        opacity:0;
+        transform:translateY(-10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0px);
+    }
+
+}
+
+/* CUENTA ACTIVA */
+.cuentaActiva{
+    background:#e8f4ff;
+    padding:20px;
+    border-bottom:2px solid #ddd;
+}
+
+.cuentaActiva h3{
+    margin:0;
+    color:#29B7E3;
+}
+
+/* LISTA */
+.listaCuentas{
+    max-height:300px;
+    overflow-y:auto;
+}
+
+/* ITEM CUENTA */
+.cuentaItem{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+    transition:0.3s;
+}
+
+.cuentaItem:hover{
+    background:#f1f1f1;
+}
+
+/* FOTO PEQUEÑA */
+.fotoMini{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #29B7E3;
+    margin-bottom:10px;
+}
+
+/* BOTON USAR */
+.btnCambiar{
+    background:#29B7E3;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+    font-size:16px;
+}
+
+.btnCambiar:hover{
+    background:#1d8dad;
+}
+
+/* CUENTA ACTIVA */
+.usando{
+    background:#d4ffd4;
+}
+
+/* BARRA INFERIOR */
+.apps{
+    background-color:#29B7E3;
+    padding:15px;
+    text-align:center;
+    position:fixed;
+    bottom:0;
+    width:100%;
+}
+
+/* BOTONES */
+.btn{
+    display:inline-block;
+    padding:12px 20px;
+    margin:5px;
+    border-radius:12px;
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+/* COLORES */
+.youtube{
+    background-color:#FF0000;
+}
+
+.facebook{
+    background-color:#1877F2;
+}
+
+.instagram{
+    background:linear-gradient(45deg,#E1306C,#FCAF45);
+}
+
+.tiktok{
+    background-color:#000;
+}
+
+.google{
+    background:linear-gradient(
+    45deg,
+    #4285F4,
+    #EA4335,
+    #FBBC05,
+    #34A853
+    );
+}
+
+.whatsapp{
+    background-color:#25D366;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+i{
+    margin-right:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="menu">
+
+<nav>
+
+<a href="galeria2.html">
+🖼️ Galería
+</a>
+
+<a href="ver.html">
+👤 Ver Perfil
+</a>
+
+<a href="cuenta.html">
+👤 Cuenta
+</a>
+
+<a href="nota.html">
+📝 Nota
+</a>
+
+<a href="resuelve.html">
+🧮 Resuelve
+</a>
+
+</nav>
+
+</div>
+
+<!-- CONTENIDO -->
+<div class="contenido">
+
+<h1>Bienvenido</h1>
+
+<p>
+Aquí puedes ser libre
+</p>
+
+<!-- IMAGEN CENTRAL -->
+<img id="imagenCentral"
+src="creeper.jpg">
+
+<br><br>
+
+<!-- BOTON -->
+<button class="cuentaBtn"
+onclick="abrirMenu()">
+
+<i class="fa-solid fa-user"></i>
+
+Cambiar Cuenta
+
+</button>
+
+<!-- MENU COLGANTE -->
+<div class="menuCuenta"
+id="menuCuenta">
+
+<!-- CUENTA ACTUAL -->
+<div class="cuentaActiva">
+
+<h3>
+👤 Cuenta Actual
+</h3>
+
+<p id="cuentaActual">
+No hay cuenta
+</p>
+
+</div>
+
+<!-- CUENTAS -->
+<div class="listaCuentas"
+id="listaCuentas">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- REDES -->
+<div class="apps">
+
+<a href="https://www.youtube.com"
+target="_blank"
+class="btn youtube">
+
+<i class="fa-brands fa-youtube"></i>
+YouTube
+
+</a>
+
+<a href="https://www.facebook.com"
+target="_blank"
+class="btn facebook">
+
+<i class="fa-brands fa-facebook"></i>
+Facebook
+
+</a>
+
+<a href="https://www.instagram.com"
+target="_blank"
+class="btn instagram">
+
+<i class="fa-brands fa-instagram"></i>
+Instagram
+
+</a>
+
+<a href="https://www.tiktok.com"
+target="_blank"
+class="btn tiktok">
+
+<i class="fa-brands fa-tiktok"></i>
+TikTok
+
+</a>
+
+<a href="https://www.google.com"
+target="_blank"
+class="btn google">
+
+<i class="fa-brands fa-google"></i>
+Google
+
+</a>
+
+<a href="https://www.whatsapp.com"
+target="_blank"
+class="btn whatsapp">
+
+<i class="fa-brands fa-whatsapp"></i>
+WhatsApp
+
+</a>
+
+</div>
+
+<script>
+
+// ABRIR MENU
+function abrirMenu(){
+
+    let menu =
+    document.getElementById(
+    "menuCuenta");
+
+    if(menu.style.display == "block"){
+
+        menu.style.display = "none";
+
+    }else{
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+// MOSTRAR CUENTAS
+function cargarCuentas(){
+
+    let cuentas =
+    JSON.parse(
+    localStorage.getItem(
+    "cuentas")) || [];
+
+    let lista =
+    document.getElementById(
+    "listaCuentas");
+
+    let cuentaActiva =
+    localStorage.getItem(
+    "cuentaActiva");
+
+    lista.innerHTML = "";
+
+    if(cuentas.length == 0){
+
+        lista.innerHTML =
+
+        "<p style='padding:20px'>" +
+
+        "❌ No hay cuentas guardadas" +
+
+        "</p>";
+
+        return;
+    }
+
+    for(let i = 0; i < cuentas.length; i++){
+
+        let activa = "";
+
+        if(cuentas[i].usuario ==
+        cuentaActiva){
+
+            activa = "usando";
+
+        }
+
+        let foto = "creeper.jpg";
+
+        if(cuentas[i].foto != ""){
+
+            foto = cuentas[i].foto;
+
+        }
+
+        lista.innerHTML +=
+
+        "<div class='cuentaItem " +
+        activa +
+        "'>" +
+
+        "<img src='" +
+        foto +
+        "' class='fotoMini'>" +
+
+        "<h3>👤 " +
+        cuentas[i].usuario +
+        "</h3>" +
+
+        "<button class='btnCambiar' onclick='usarCuenta(\"" +
+        cuentas[i].usuario +
+        "\")'>" +
+
+        "Usar Cuenta" +
+
+        "</button>" +
+
+        "</div>";
+
+    }
+
+}
+
+// CAMBIAR CUENTA
+function usarCuenta(usuario){
+
+    localStorage.setItem(
+    "cuentaActiva",
+    usuario
+    );
+
+    mostrarCuentaActual();
+
+    cargarCuentas();
+
+    cargarFotoCentral();
+
+    alert(
+    "Ahora estás usando la cuenta: " +
+    usuario
+    );
+
+}
+
+// MOSTRAR CUENTA ACTUAL
+function mostrarCuentaActual(){
+
+    let cuenta =
+    localStorage.getItem(
+    "cuentaActiva"
+    );
+
+    if(cuenta){
+
+        document.getElementById(
+        "cuentaActual").innerHTML =
+        cuenta;
+
+    }else{
+
+        document.getElementById(
+        "cuentaActual").innerHTML =
+        "No hay cuenta";
+
+    }
+
+}
+
+// CAMBIAR FOTO CENTRAL
+function cargarFotoCentral(){
+
+    let cuentaActiva =
+    localStorage.getItem(
+    "cuentaActiva"
+    );
+
+    let cuentas =
+    JSON.parse(
+    localStorage.getItem(
+    "cuentas")
+    ) || [];
+
+    let imagen =
+    document.getElementById(
+    "imagenCentral"
+    );
+
+    // SI NO HAY CUENTA
+    if(!cuentaActiva){
+
+        imagen.src =
+        "creeper.jpg";
+
+        return;
+    }
+
+    // BUSCAR CUENTA
+    for(let i = 0; i < cuentas.length; i++){
+
+        if(
+        cuentas[i].usuario ==
+        cuentaActiva
+        ){
+
+            // SI TIENE FOTO
+            if(cuentas[i].foto != ""){
+
+                imagen.src =
+                cuentas[i].foto;
+
+            }else{
+
+                imagen.src =
+                "creeper.jpg";
+
+            }
+
+        }
+
+    }
+
+}
+
+// INICIAR
+cargarCuentas();
+mostrarCuentaActual();
+cargarFotoCentral();
+
+</script>
+
+</body>
+</html>
